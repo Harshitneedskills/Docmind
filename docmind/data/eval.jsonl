@@ -1,0 +1,41 @@
+{"q": "Why does a model with too much capacity perform badly on new data?", "gold": "bias_variance"}
+{"q": "How do I tell from learning curves whether my model suffers from high variance?", "gold": "bias_variance"}
+{"q": "Which penalty zeroes out coefficients and selects features?", "gold": "regularization"}
+{"q": "What is ridge regression penalizing?", "gold": "regularization"}
+{"q": "What happens if the step size is too large when minimizing a loss?", "gold": "gradient_descent"}
+{"q": "How does Adam adapt the learning rate for each parameter?", "gold": "gradient_descent"}
+{"q": "How should I split time-ordered data when validating a model?", "gold": "cross_validation"}
+{"q": "How do I choose hyperparameters without touching the test set?", "gold": "cross_validation"}
+{"q": "What are out-of-bag samples good for?", "gold": "random_forest"}
+{"q": "Why do ensembles of decorrelated trees have lower variance than one deep tree?", "gold": "random_forest"}
+{"q": "How does each new tree in boosting get trained?", "gold": "gradient_boosting"}
+{"q": "Why is early stopping common with XGBoost style models?", "gold": "gradient_boosting"}
+{"q": "How many components should I keep when reducing dimensions with eigenvectors of covariance?", "gold": "pca"}
+{"q": "Why must features be standardized before projecting onto top variance directions?", "gold": "pca"}
+{"q": "How do I pick the number of clusters?", "gold": "kmeans"}
+{"q": "Why do centroid based clustering results change between runs?", "gold": "kmeans"}
+{"q": "How are coefficients interpreted in a sigmoid based binary classifier?", "gold": "logistic_regression"}
+{"q": "Which loss is minimized when fitting a model of binary outcome probability?", "gold": "logistic_regression"}
+{"q": "What does raising the decision threshold do to precision and recall?", "gold": "precision_recall"}
+{"q": "Why is accuracy misleading on skewed labels?", "gold": "precision_recall"}
+{"q": "How do I handle a rare fraud class when training a classifier?", "gold": "class_imbalance"}
+{"q": "Where should SMOTE resampling be applied to avoid contamination?", "gold": "class_imbalance"}
+{"q": "Is the p-value the probability that the null hypothesis is true?", "gold": "hypothesis_testing"}
+{"q": "How do I correct for running many statistical tests at once?", "gold": "hypothesis_testing"}
+{"q": "My validation score is suspiciously perfect but production performance collapsed. Why?", "gold": "data_leakage"}
+{"q": "Why shouldn't I fit the scaler on the whole dataset before splitting?", "gold": "data_leakage"}
+{"q": "How do queries, keys and values produce attention weights?", "gold": "transformers_attention"}
+{"q": "Why does attention become expensive for long sequences?", "gold": "transformers_attention"}
+{"q": "How can vectors capture that king relates to queen like man relates to woman?", "gold": "word_embeddings"}
+{"q": "What is the difference between static and contextual word vectors?", "gold": "word_embeddings"}
+{"q": "How does merging keyword and semantic search with reciprocal rank fusion help a language model?", "gold": "rag_overview"}
+{"q": "How do I reduce hallucination by giving a generator external passages?", "gold": "rag_overview"}
+{"q": "How does randomly zeroing activations during training prevent co-adaptation?", "gold": "dropout_nn"}
+{"q": "What can I do besides weight decay to stop a deep net from memorizing?", "gold": "dropout_nn"}
+{"q": "How can I detect that live inputs no longer resemble the training distribution?", "gold": "model_drift"}
+{"q": "What is the difference between covariate shift and a changing feature-target relationship?", "gold": "model_drift"}
+{"q": "Who won the football world cup in 2022?", "gold": null}
+{"q": "What is the best recipe for chocolate cake?", "gold": null}
+{"q": "How tall is Mount Everest?", "gold": null}
+{"q": "Which programming language has the most Stack Overflow questions?", "gold": null}
+{"q": "What is the capital of Australia?", "gold": null}

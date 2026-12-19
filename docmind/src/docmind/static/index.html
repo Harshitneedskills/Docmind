@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocMind Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">◈</div>DocMind Studio</div>
+    <nav class="nav" id="nav">
+      <div class="nav-h">Knowledge base</div>
+      <a data-p="ask"><span class="ic">✦</span>Ask</a>
+      <a data-p="docs"><span class="ic">▤</span>Documents</a>
+      <div class="nav-h">Product</div>
+      <a data-p="insights"><span class="ic">≣</span>Insights</a>
+      <a data-p="api"><span class="ic">⌘</span>API &amp; keys</a>
+      <div class="nav-h">Research</div>
+      <a data-p="papers"><span class="ic">◎</span>Paper Navigator</a>
+      <div class="nav-h">Lab</div>
+      <a data-p="lab"><span class="ic">⚗</span>RAG Lab</a>
+      <a data-p="bench"><span class="ic">▥</span>Benchmarks</a>
+      <div class="nav-h">Data</div>
+      <a data-p="data"><span class="ic">❝</span>Data Chat</a>
+      <a data-p="automl"><span class="ic">⚙</span>AutoML</a>
+    </nav>
+    <div class="side-foot">
+      <span class="pill" id="s-llm">LLM: checking…</span>
+      <span class="pill" id="s-docs">… docs</span>
+      <span class="pill" id="s-lat">p50 –</span>
+      <button class="icon-btn" id="theme" title="Toggle theme" aria-label="Toggle theme">🌓</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- ASK -->
+    <section class="page" id="pg-ask">
+      <div class="topbar"><div><h1>Ask your documents</h1>
+        <p>Hybrid retrieval (BM25 + semantic, fused with RRF and reranked). Answers cite their sources, and it refuses when your documents don't support one.</p></div></div>
+      <div class="card">
+        <form class="search" id="form">
+          <input id="q" placeholder="e.g. How does dropout prevent overfitting?" autocomplete="off">
+          <select id="mode" title="Retriever">
+            <option value="hybrid_rerank">Hybrid + rerank</option><option value="hybrid">Hybrid (RRF)</option>
+            <option value="bm25">BM25 only</option><option value="dense">Semantic only</option>
+          </select>
+          <button class="btn" id="go">Search</button>
+        </form>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div id="banner"></div>
+      <div id="result"><div class="empty">Ask a question, or try an example above.<br>Try an off-topic one (e.g. “How tall is Mount Everest?”) to see it abstain.</div></div>
+    </section>
+
+    <!-- DOCUMENTS -->
+    <section class="page" id="pg-docs">
+      <div class="topbar"><div><h1>Documents</h1><p>Drop in notes, manuals or papers. They are chunked, indexed and saved between restarts.</p></div></div>
+      <div class="card"><div class="drop" id="drop"><div class="drop-ic">⬆</div><b>Drop your files here</b> or <u>browse</u>
+        <div class="muted">PDF, TXT, MD · up to 10 MB each · text-based PDFs only</div>
+        <input type="file" id="file" multiple accept=".pdf,.txt,.md,.markdown" hidden></div></div>
+      <div class="grid2 mt">
+        <div class="card"><h2 class="sec" style="margin-top:0"><span>Indexed documents</span><span id="kb-count"></span></h2>
+          <div class="docs" id="docs"></div>
+          <div class="kb-actions"><button class="btn ghost sm" id="restore">Add sample notes</button><button class="btn ghost sm" id="clear">Remove everything</button></div></div>
+        <div class="card"><h2 class="sec" style="margin-top:0">Or paste text</h2>
+          <label for="d-title">Title</label><input class="f" id="d-title" style="width:100%" placeholder="Lecture 5: Graph algorithms">
+          <label for="d-text">Text</label><textarea class="f" id="d-text" style="width:100%;min-height:150px" placeholder="Paste your notes here…"></textarea>
+          <div class="mt"><button class="btn" id="ingest">Index text</button></div></div>
+      </div>
+    </section>
+
+    <!-- PAPERS -->
+    <section class="page" id="pg-papers">
+      <div class="topbar"><div><h1>Paper Navigator</h1>
+        <p>Explore a research field: semantic search, an interactive topic map, trend detection, and literature-review answers with citations.</p></div>
+        <div class="row" id="pp-actions" style="display:none"><span class="pill" id="pp-count"></span>
+          <button class="btn ghost sm" id="pp-replace">Replace</button><button class="btn ghost sm" id="pp-clear">Clear</button></div></div>
+      <div id="pp-empty">
+        <div class="card"><h3 class="t">Fetch papers from arXiv</h3>
+          <p class="sub" style="margin-top:0">Samples papers from each of the last N months so trends are meaningful. arXiv asks clients to wait 3 s between requests, so 12 months takes about 40 s.</p>
+          <div class="row">
+            <label class="sub">Category <input class="f" id="pp-cat" list="cats" value="cs.LG" style="width:120px"></label>
+            <datalist id="cats"><option>cs.LG</option><option>cs.CL</option><option>cs.CV</option><option>cs.AI</option><option>stat.ML</option><option>cs.CR</option><option>cs.RO</option><option>q-bio.NC</option><option>physics.comp-ph</option><option>econ.GN</option></datalist>
+            <label class="sub">Months <select class="f" id="pp-months"><option>6</option><option selected>12</option><option>18</option><option>24</option></select></label>
+            <label class="sub">Papers / month <select class="f" id="pp-per"><option>50</option><option selected>100</option><option>200</option></select></label>
+            <button class="btn" id="pp-fetch">Fetch from arXiv</button></div></div>
+        <div class="card mt"><h3 class="t">Or bring your own</h3>
+          <p class="sub" style="margin-top:0">A CSV or JSONL file with <code>title</code> and <code>abstract</code> columns (optional: <code>id</code>, <code>published</code>), at least 30 rows. Works for any corpus: patents, reviews, tickets.</p>
+          <input type="file" id="pp-file" accept=".csv,.jsonl,.json"></div>
+      </div>
+      <div id="pp-job" style="display:none" class="card"></div>
+      <div id="pp-main" style="display:none">
+        <div class="subtabs" id="pp-tabs"><button class="on" data-t="search">Search</button><button data-t="map">Topic map</button><button data-t="trends">Trends</button><button data-t="review">Literature review</button></div>
+        <div class="pane on" id="pp-search">
+          <div class="card"><div class="row"><input class="f grow" id="pp-q" placeholder="e.g. efficient fine-tuning of large language models">
+            <select class="f" id="pp-topic"><option value="">All topics</option></select><select class="f" id="pp-year"><option value="">Any year</option></select>
+            <button class="btn" id="pp-go">Search</button></div></div>
+          <div id="pp-results" class="mt"></div></div>
+        <div class="pane" id="pp-map"><div class="grid2" style="grid-template-columns:2fr 1fr"><div><div class="mapwrap" id="mapbox"></div>
+          <p class="sub">Each dot is a paper, placed by text similarity (t-SNE of TF-IDF/SVD). Each shape and fill style is an unsupervised k-means topic. Scroll to zoom, drag to pan, click a topic to isolate it.</p></div>
+          <div class="card"><h3 class="t">Topics</h3><div id="map-legend"></div></div></div></div>
+        <div class="pane" id="pp-trends"><div class="card"><h3 class="t" id="tr-title">Monthly papers by topic</h3><div id="tr-chart"></div></div>
+          <div class="card mt"><h3 class="t">Rising and falling topics</h3><div class="scroll" style="max-height:none"><table id="tr-table"></table></div>
+          <p class="sub">Growth compares a topic's share of papers in the last third of the period with the first third (smoothed). Short windows are noisy.</p></div></div>
+        <div class="pane" id="pp-review"><div class="card"><div class="row"><input class="f grow" id="rv-q" placeholder="e.g. What approaches reduce hallucination in language models?"><button class="btn" id="rv-go">Write review</button></div></div>
+          <div id="rv-out" class="mt"></div></div>
+      </div>
+    </section>
+
+    <!-- LAB -->
+    <section class="page" id="pg-lab">
+      <div class="topbar"><div><h1>RAG Lab</h1>
+        <p>Measure and improve retrieval on <i>your</i> corpus: it writes its own test questions, searches 108 configurations on a training split, reports the result on held-out questions, and explains the failures.</p></div></div>
+      <div class="card"><div class="row"><label class="sub">Corpus <select class="f" id="lab-target"><option value="documents">My documents</option><option value="papers">Papers</option></select></label>
+        <label class="sub">Test questions <select class="f" id="lab-n"><option>40</option><option selected>60</option><option>100</option></select></label>
+        <button class="btn" id="lab-run">Run experiment</button><span class="sub" id="lab-gen"></span></div></div>
+      <div id="lab-prog"></div><div id="lab-out"></div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="page" id="pg-insights">
+      <div class="topbar"><div><h1>Insights</h1><p>What people ask, what your documents fail to answer, and how users rate the answers. Knowledge gaps tell you which document to add next.</p></div>
+        <a class="btn ghost sm" id="exp" href="/analytics/export.csv" download>Export CSV</a></div>
+      <div class="kpis" id="ins-kpis"></div>
+      <div class="grid2"><div class="card"><h2 class="sec" style="margin-top:0">Queries per day</h2><div id="ins-daily"></div></div>
+        <div class="card"><h2 class="sec" style="margin-top:0">Most-cited documents</h2><div id="ins-src"></div></div></div>
+      <div class="card mt"><h2 class="sec" style="margin-top:0">Knowledge gaps <span>unanswered questions, most asked first</span></h2><div id="ins-gaps"></div></div>
+      <div class="grid2 mt"><div class="card"><h2 class="sec" style="margin-top:0">Top questions</h2><div id="ins-top"></div></div>
+        <div class="card"><h2 class="sec" style="margin-top:0">Downvoted answers</h2><div id="ins-bad"></div></div></div>
+    </section>
+
+    <!-- API -->
+    <section class="page" id="pg-api">
+      <div class="topbar"><div><h1>API &amp; keys</h1><p>Call DocMind from your own product. Keys are hashed at rest, shown once, rate-limited per minute and tracked per customer.</p></div></div>
+      <div class="card"><h2 class="sec" style="margin-top:0">Create a key</h2>
+        <div class="row"><input class="f" id="k-name" placeholder="Customer or app name" style="flex:1"><input class="f" id="k-admin" type="password" placeholder="Admin token (if set)" style="width:200px"><button class="btn" id="k-new">Create key</button></div>
+        <div id="k-shown"></div><div id="k-list" class="mt"></div></div>
+      <div class="card mt"><h2 class="sec" style="margin-top:0">Quick start</h2><p class="sub" id="api-mode"></p><pre class="code" id="api-snip"></pre></div>
+    </section>
+
+    <!-- BENCH -->
+    <section class="page" id="pg-bench">
+      <div class="topbar"><div><h1>Benchmarks</h1><p>Retriever ablation on the bundled sample notes (hand-written questions, so it is independent of the auto-generated ones in the Lab).</p></div></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="card"><h2 class="sec" style="margin-top:0">Standard questions</h2><div style="overflow:auto"><table id="t1"></table></div></div>
+      <div class="card mt"><h2 class="sec" style="margin-top:0">Hard paraphrases (low lexical overlap)</h2><div style="overflow:auto"><table id="t2"></table></div></div>
+      <p class="note">Small corpus, so retrieval is near ceiling and hybrid does not clearly beat BM25 here. Abstention was tuned on 54 longer questions and checked on 39 short ones.</p>
+    </section>
+
+    <!-- DATA -->
+    <section class="page" id="pg-data">
+      <div class="topbar"><div><h1>Data Chat</h1>
+        <p>Upload a CSV, get an automatic profile, then ask questions in plain English. Every answer shows the pandas code that produced it.</p></div>
+        <div class="row" id="ds-actions" style="display:none"><span class="pill" id="ds-name"></span><button class="btn ghost sm" id="ds-change">Change dataset</button></div></div>
+      <div id="data-pick"></div>
+      <div id="data-main" style="display:none">
+        <div class="subtabs" id="data-tabs"><button class="on" data-t="over">Overview</button><button data-t="ask">Ask</button></div>
+        <div class="pane on" id="data-over"></div>
+        <div class="pane" id="data-ask">
+          <div class="card"><form class="row" id="da-form"><input class="f grow" id="da-q" placeholder="e.g. average fare by class" autocomplete="off"><button class="btn" id="da-go">Ask</button></form>
+            <div class="chips" id="da-chips"></div><p class="sub" id="da-hint"></p></div>
+          <div id="da-log" class="mt"></div></div>
+      </div>
+    </section>
+
+    <!-- AUTOML -->
+    <section class="page" id="pg-automl">
+      <div class="topbar"><div><h1>AutoML Studio</h1>
+        <p>Pick a target column. It cleans the data, catches leakage, cross-validates four model families, tests the winner on held-out rows, and explains what drives it.</p></div>
+        <div class="row" id="ml-actions" style="display:none"><span class="pill" id="ml-name"></span><button class="btn ghost sm" id="ml-change">Change dataset</button></div></div>
+      <div id="ml-pick"></div>
+      <div id="ml-main" style="display:none">
+        <div class="card"><div class="row"><label class="sub">Target column to predict <select class="f" id="ml-target"></select></label>
+          <button class="btn" id="ml-run">Train models</button><span class="sub" id="ml-hint"></span></div></div>
+        <div id="ml-prog"></div><div id="ml-out"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="tt" id="tt"></div>
+<div class="toast" id="toast"></div>
+<script src="/static/charts.js"></script>
+<script src="/static/common.js"></script>
+<script src="/static/ask.js"></script>
+<script src="/static/product.js"></script>
+<script src="/static/papers.js"></script>
+<script src="/static/lab.js"></script>
+<script src="/static/data.js"></script>
+<script src="/static/automl.js"></script>
+<script>App.start()</script>
+</body>
+</html>

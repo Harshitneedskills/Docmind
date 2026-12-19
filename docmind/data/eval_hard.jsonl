@@ -1,0 +1,18 @@
+{"q": "My model nails the training set but flops on fresh samples; what is the underlying tradeoff?", "gold": "bias_variance"}
+{"q": "Shrinking weights toward zero so the fit stays simple", "gold": "regularization"}
+{"q": "Walking downhill on the error surface one small step at a time", "gold": "gradient_descent"}
+{"q": "Rotating which slice of data is held back to estimate generalization", "gold": "cross_validation"}
+{"q": "Averaging many randomized trees grown on resampled rows", "gold": "random_forest"}
+{"q": "Sequentially correcting the mistakes of earlier weak learners", "gold": "gradient_boosting"}
+{"q": "Compressing correlated features into a few uncorrelated axes", "gold": "pca"}
+{"q": "Grouping unlabeled points around moving centers", "gold": "kmeans"}
+{"q": "Squashing a weighted sum into a probability for yes or no prediction", "gold": "logistic_regression"}
+{"q": "Balancing how many flagged items are right versus how many real ones get caught", "gold": "precision_recall"}
+{"q": "Teaching a classifier when almost every example belongs to one category", "gold": "class_imbalance"}
+{"q": "Evidence against a default assumption from a test statistic", "gold": "hypothesis_testing"}
+{"q": "Information from the future accidentally visible while fitting", "gold": "data_leakage"}
+{"q": "Letting each word look at all the other words to build context", "gold": "transformers_attention"}
+{"q": "Mapping words into geometric space where neighbors share meaning", "gold": "word_embeddings"}
+{"q": "Fetching relevant passages before a language model writes its reply", "gold": "rag_overview"}
+{"q": "Randomly switching off neurons while fitting", "gold": "dropout_nn"}
+{"q": "Performance decay after deployment as the world changes", "gold": "model_drift"}
