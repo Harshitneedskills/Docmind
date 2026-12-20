@@ -9,6 +9,14 @@ One local web app with five tools for working with text and tabular data. It run
 | **RAG Lab** | Generates test questions from your corpus, searches 108 retrieval configurations on a training split, reports **held-out** results with a bootstrap confidence interval, and explains failures |
 | **Data Chat** | Upload a CSV: automatic profile and data-quality flags, then plain-English questions answered with pandas code you can read |
 | **AutoML Studio** | Pick a target column: leakage detection, 5-fold CV across four model families, held-out test, permutation importance, and a "try the model" form |
+## Screenshots
+
+![Ask with cited answers](docs/ask.png)
+![Refuses off-topic questions](docs/refusal.png)
+![Insights and knowledge gaps](docs/insights.png)
+![AutoML](docs/AutoML.png)
+![Data Chat](docs/datachat.png)
+![API and keys](docs/api&Kkeys.png)
 
 ## Run it
 ```bash
