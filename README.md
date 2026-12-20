@@ -16,7 +16,7 @@ One local web app with five tools for working with text and tabular data. It run
 ![Insights and knowledge gaps](docs/insights.png)
 ![AutoML](docs/AutoML.png)
 ![Data Chat](docs/datachat.png)
-![API and keys](docs/api&Kkeys.png)
+![API and keys](docs/api&keys.png)
 
 ## Run it
 ```bash
